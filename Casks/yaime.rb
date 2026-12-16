@@ -1,8 +1,8 @@
 cask "yaime" do
   version "0.1.0"
-  sha256 "ffcc6cb789d105b19e7547d135bc86d62094d96d168b878c158d0837bc4e28a5"
+  sha256 "413396121f94afa79a9301d607dfe52e2a5ee7364d0160e1c1c5ef6a4ba254ea"
 
-  url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-arm64.dmg"
+  url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-arm64.pkg"
   name "YAIME"
   desc "Mode-less Japanese and English incremental-conversion IME for macOS"
   homepage "https://yaime.caprer.co.jp/"
@@ -17,7 +17,9 @@ cask "yaime" do
   depends_on macos: ">= :sonoma"
   depends_on arch: :arm64
 
-  input_method "YAIME.app"
+  pkg "YAIME-#{version}-arm64.pkg"
+
+  uninstall pkgutil: "dev.yaime.inputmethod.YAIME.pkg"
 
   caveats <<~EOS
     YAIME を使うには、初回のみログアウト・再ログイン後に
