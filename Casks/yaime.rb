@@ -1,0 +1,31 @@
+cask "yaime" do
+  version "0.1.0"
+  sha256 "6099d3c738c7ed2181e9cc191556ff368b347b89e19fa4ae59d1c773c635325a"
+
+  url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-arm64.dmg"
+  name "YAIME"
+  desc "Mode-less Japanese and English incremental-conversion IME for macOS"
+  homepage "https://yaime.caprer.co.jp/"
+
+  livecheck do
+    url "https://yaime.caprer.co.jp/updates/macos/latest.json"
+    strategy :json do |json|
+      json["version"]
+    end
+  end
+
+  depends_on macos: ">= :sonoma"
+  depends_on arch: :arm64
+
+  input_method "YAIME.app"
+
+  caveats <<~EOS
+    YAIME を使うには、初回のみログアウト・再ログイン後に
+    システム設定 > キーボード > 入力ソース から「YAIME（日英自動）」を追加してください。
+  EOS
+
+  zap trash: [
+    "~/Library/Application Support/YAIME",
+    "~/Library/Preferences/dev.yaime.inputmethod.YAIME.plist",
+  ]
+end
