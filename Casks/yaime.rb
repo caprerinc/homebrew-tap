@@ -4,7 +4,7 @@ cask "yaime" do
 
   url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-arm64.pkg"
   name "YAIME"
-  desc "Mode-less Japanese and English incremental-conversion IME for macOS"
+  desc "Mode-less Japanese and English incremental-conversion IME"
   homepage "https://yaime.caprer.co.jp/"
 
   livecheck do
@@ -14,20 +14,21 @@ cask "yaime" do
     end
   end
 
-  depends_on macos: ">= :sonoma"
   depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   pkg "YAIME-#{version}-arm64.pkg"
 
-  uninstall pkgutil: "dev.yaime.inputmethod.YAIME.pkg"
-
-  caveats <<~EOS
-    YAIME を使うには、初回のみログアウト・再ログイン後に
-    システム設定 > キーボード > 入力ソース から「YAIME（日英自動）」を追加してください。
-  EOS
+  uninstall signal:  ["TERM", "dev.yaime.inputmethod.YAIME"],
+            pkgutil: "dev.yaime.inputmethod.YAIME.pkg"
 
   zap trash: [
     "~/Library/Application Support/YAIME",
     "~/Library/Preferences/dev.yaime.inputmethod.YAIME.plist",
   ]
+
+  caveats <<~EOS
+    YAIME を使うには、初回のみログアウト・再ログイン後に
+    システム設定 > キーボード > 入力ソース から「YAIME（日英自動）」を追加してください。
+  EOS
 end
