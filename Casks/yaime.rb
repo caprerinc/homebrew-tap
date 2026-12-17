@@ -1,6 +1,6 @@
 cask "yaime" do
-  version "0.3.2"
-  sha256 "af4f1e5b97a0df8c4aed8867ababef6ba86bc7280de8697d9804cc1445d4f3dc"
+  version "0.3.3"
+  sha256 "00c69c70e2f7efacb30e99130cc9fda46445de099286b47f201ccafa5f4370cc"
 
   url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-arm64.pkg"
   name "YAIME"
