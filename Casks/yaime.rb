@@ -1,6 +1,6 @@
 cask "yaime" do
-  version "0.3.0"
-  sha256 "affd656a50563ef5825c47ea0e67faa383a0ce9963507f063467b8ad3c0923d0"
+  version "0.3.1"
+  sha256 "ccad823d892f3a16f497be8dece7ab55d8f742479c5f06a6a831969c16e1319e"
 
   url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-arm64.pkg"
   name "YAIME"
@@ -30,5 +30,6 @@ cask "yaime" do
   caveats <<~EOS
     YAIME を使うには、初回のみログアウト・再ログイン後に
     システム設定 > キーボード > 入力ソース から「YAIME（日英自動）」を追加してください。
+    2 回目以降の brew upgrade はログアウト不要で自動再登録されます（主要バージョン更新時に入力モードが出ない場合のみ入力ソース切替または再ログインをお試しください）。
   EOS
 end
