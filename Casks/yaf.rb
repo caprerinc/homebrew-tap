@@ -1,11 +1,11 @@
 cask "yaf" do
-  version "2.0,24"
-  sha256 "25ab61a2102843a0adae0eb6b50d45e55f9e8a6853a51938d917e4f5d91c80cc"
+  version "2.0,26"
+  sha256 "f2c687636a65e322a7ad980ef5b7ba146a215227eea1615ef6ce097a28894440"
 
   url "https://yaf.caprer.co.jp/downloads/macos/YAF-#{version.csv.first}-#{version.csv.second}-arm64.dmg"
   name "YAF"
   name "Yet Another File Manager"
-  desc "Native 4-pane macOS file manager & coding agent Git/APFS monitor"
+  desc "Drag-first native 4-pane macOS file manager"
   homepage "https://yaf.caprer.co.jp/"
 
   livecheck do
