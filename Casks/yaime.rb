@@ -1,8 +1,8 @@
 cask "yaime" do
-  version "0.7.1"
-  sha256 "52a50343dc31a5602c3c0745edb8a21529a54f829a421f1c7b2a94081f5d6b55"
+  version "0.7.2"
+  sha256 "d2f923301fbd4dc9d774160f7ed0d0a0633e963fcf4a5367cf911b6e1c26ddf2"
 
-  url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-19-arm64.pkg"
+  url "https://yaime.caprer.co.jp/downloads/macos/YAIME-#{version}-20-arm64.pkg"
   name "YAIME"
   desc "Mode-less Japanese and English incremental-conversion IME"
   homepage "https://yaime.caprer.co.jp/"
@@ -17,7 +17,7 @@ cask "yaime" do
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
-  pkg "YAIME-#{version}-19-arm64.pkg"
+  pkg "YAIME-#{version}-20-arm64.pkg"
 
   uninstall signal:  ["TERM", "dev.yaime.inputmethod.YAIME"],
             pkgutil: "dev.yaime.inputmethod.YAIME.pkg"
